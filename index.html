@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Payment Gateway</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- PAYMENT PAGE -->
+  <div class="app-container" id="main-payment-container">
+    <div class="top-header">
+      <div class="header-title">Payment</div>
+      <div class="timer" id="timer">05:00</div>
+    </div>
+    
+    <div class="content-body">
+      <div class="amount-section">
+        <p class="amount-label">Amount Payable</p>
+        <h1 class="amount-value"><span class="currency">₹</span>100.00</h1>
+      </div>
+
+      <div class="qr-section card">
+        <p class="instruction-text">Please fill in UTR after successful payment</p>
+        <p class="bold-instruction">Use Mobile Scan QR To Pay</p>
+        <div class="qr-box">
+          <img id="qr-code-img" src="" alt="QR Code">
+        </div>
+        <p class="warning-text">Do not save QR codes for repeated payments, or the funds may not be credited.</p>
+        <button type="button" class="action-btn theme-btn" onclick="downloadQR()">Save</button>
+      </div>
+
+      <div class="payment-methods card">
+        <h3>Choose a payment method to pay</h3>
+        <div class="app-list" id="upi-buttons">
+          <button type="button" class="app-btn" onclick="payWith('paytm')">
+            <div class="app-left">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg" alt="Paytm" style="height: 18px;">
+              <span>Paytm</span>
+            </div>
+            <span class="click-icon">👆</span>
+          </button>
+          <button type="button" class="app-btn" onclick="payWith('phonepe')">
+            <div class="app-left">
+              <img src="https://download.logo.wine/logo/PhonePe/PhonePe-Logo.wine.png" alt="PhonePe" style="height: 30px; margin-left: -5px;">
+              <span>PhonePe</span>
+            </div>
+            <span class="click-icon">👆</span>
+          </button>
+          <button type="button" class="app-btn" onclick="payWith('gpay')">
+            <div class="app-left">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="GPay" style="height: 20px;">
+              <span>Google Pay</span>
+            </div>
+            <span class="click-icon">👆</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="manual-transfer card">
+        <h3>Manual transfer</h3>
+        <div class="copy-box">
+          <span class="upi-label">UPI ID:</span>
+          <span class="upi-value" id="display-upi-id">merchant@upi</span>
+          <button type="button" class="copy-btn-large" onclick="copyUPI()">COPY</button>
+        </div>
+        
+        <p class="utr-instruction">Paid? Submit UTR NO. for fast verification.</p>
+        
+        <form id="utr-form">
+          <input type="text" id="utr-input" class="utr-input" placeholder="UTR / UPI Ref No / UPI Transaction ID" required pattern="\d{12}">
+          <button type="submit" class="action-btn solid-green-btn" id="utr-submit">Submit</button>
+        </form>
+      </div>
+      
+      <p class="footer-safe">Don't worry. Your money is safe!</p>
+    </div>
+  </div>
+
+  <!-- Success Modal Popup -->
+  <div id="success-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00d26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h2>Payment Successful</h2>
+      <p>Your payment of ₹100.00 has been verified successfully.</p>
+      <button type="button" class="action-btn solid-green-btn" onclick="window.location.reload()">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
